@@ -1,0 +1,462 @@
+.tinkercad-component-palette {
+  width: 280px;
+  height: 100%;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-right: 2px solid #cbd5e0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.palette-header {
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom: 2px solid #4c51bf;
+}
+
+.palette-header h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.search-box {
+  position: relative;
+}
+
+.component-search {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.9);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.component-search:focus {
+  outline: none;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: #edf2f7;
+  border-bottom: 1px solid #cbd5e0;
+  gap: 4px;
+}
+
+.category-tab {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 16px;
+  background: #f7fafc;
+  color: #4a5568;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.category-tab:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.category-tab.active {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+}
+
+.component-grid {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.component-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.component-grid::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.component-grid::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.component-grid::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.component-item {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.component-item:hover {
+  border-color: #4299e1;
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.15);
+  transform: translateY(-2px);
+}
+
+.component-item:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(66, 153, 225, 0.2);
+}
+
+.component-preview {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.component-svg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  transition: all 0.3s ease;
+}
+
+.component-item:hover .component-svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.component-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 8px;
+  border: 2px dashed #cbd5e0;
+}
+
+.fallback-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.fallback-name {
+  font-size: 10px;
+  color: #718096;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.component-label {
+  width: 100%;
+}
+
+.component-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.component-category {
+  font-size: 10px;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* TinkerCAD Component Styles */
+.tinkercad-component {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.tinkercad-component.selected {
+  z-index: 20;
+}
+
+.tinkercad-component.dragging {
+  z-index: 30;
+  cursor: grabbing;
+}
+
+.component-body {
+  position: relative;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  transition: all 0.3s ease;
+}
+
+.tinkercad-component:hover .component-body {
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+  transform: scale(1.05);
+}
+
+.tinkercad-component.selected .component-body {
+  filter: drop-shadow(0 0 0 3px #4299e1) drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+}
+
+.tinkercad-component .component-svg {
+  display: block;
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.tinkercad-component .component-fallback {
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 2px solid #cbd5e0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #4a5568;
+}
+
+/* Electrical State Indicators */
+.electrical-indicator {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  top: -8px;
+  right: -8px;
+  z-index: 5;
+  min-width: 30px;
+  text-align: center;
+}
+
+.electrical-indicator.led-glow {
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,0,0,0.8) 100%);
+  box-shadow: 0 0 12px currentColor;
+  animation: ledPulse 1s ease-in-out infinite alternate;
+}
+
+.electrical-indicator.motor-spin {
+  background: #22c55e;
+  animation: motorSpin 1s linear infinite;
+}
+
+.electrical-indicator.voltage {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+@keyframes ledPulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes motorSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Component Pins */
+.component-pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.component-pin {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  border: 2px solid white;
+  transition: all 0.2s ease;
+  pointer-events: all;
+  cursor: crosshair;
+}
+
+.component-pin:hover {
+  background: #3b82f6;
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.component-pin.connected {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.pin-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+/* Component Controls */
+.component-controls {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 0.3s ease;
+}
+
+.component-controls::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: rgba(0,0,0,0.9);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.component-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.component-info .component-name {
+  font-weight: 600;
+  color: white;
+}
+
+.component-info .component-type {
+  font-size: 10px;
+  color: #cbd5e0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Powered Component States */
+.tinkercad-component.powered {
+  animation: powerGlow 2s ease-in-out infinite alternate;
+}
+
+.tinkercad-component.active .component-body {
+  filter: drop-shadow(0 0 12px #22c55e) drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+@keyframes powerGlow {
+  from { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+  to { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.3)) drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tinkercad-component-palette {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
+  
+  .component-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  
+  .component-item {
+    padding: 8px;
+  }
+  
+  .component-preview {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .category-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .tinkercad-component-palette {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    border-right-color: #4a5568;
+  }
+  
+  .component-item {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .component-item:hover {
+    border-color: #63b3ed;
+  }
+  
+  .component-name {
+    color: #e2e8f0;
+  }
+  
+  .component-category {
+    color: #a0aec0;
+  }
+  
+  .category-tabs {
+    background: #2d3748;
+  }
+  
+  .category-tab {
+    background: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .category-tab:hover {
+    background: #718096;
+  }
+}

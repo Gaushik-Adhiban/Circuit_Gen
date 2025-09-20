@@ -1,0 +1,59 @@
+const fs = require('fs');
+
+// Path to your SVG folder
+const svgPath = "D:/www.tinkercad.com/editor.tinkercad.com/components/thumbnails/";
+
+// Full 79-component list for Tinkercad Circuits
+const components = [
+  { id: "resistor", name: "Resistor", category: "Passive", pins: ["A","B"], properties: { resistance: "1k" }, svg: `${svgPath}resistor.svg` },
+  { id: "capacitor", name: "Capacitor", category: "Passive", pins: ["A","B"], properties: { capacitance: "10uF" }, svg: `${svgPath}capacitor.svg` },
+  { id: "polarized_capacitor", name: "Polarized Capacitor", category: "Passive", pins: ["A","B"], properties: { capacitance: "10uF", polarity: "positive" }, svg: `${svgPath}polarized_capacitor.svg` },
+  { id: "diode", name: "Diode", category: "Semiconductor", pins: ["Anode","Cathode"], properties: { type: "1N4148" }, svg: `${svgPath}diode.svg` },
+  { id: "zener_diode", name: "Zener Diode", category: "Semiconductor", pins: ["Anode","Cathode"], properties: { voltage: "5.1V" }, svg: `${svgPath}zener_diode.svg` },
+  { id: "inductor", name: "Inductor", category: "Passive", pins: ["A","B"], properties: { inductance: "10mH" }, svg: `${svgPath}inductor.svg` },
+  
+  { id: "push_button", name: "Push Button", category: "Input", pins: ["1","2"], properties: { type: "momentary" }, svg: `${svgPath}push_button.svg` },
+  { id: "slider_switch", name: "Slider Switch", category: "Input", pins: ["1","2"], properties: { type: "SPST" }, svg: `${svgPath}slider_switch.svg` },
+  { id: "potentiometer", name: "Potentiometer", category: "Input", pins: ["A","B","Wiper"], properties: { resistance: "10k" }, svg: `${svgPath}potentiometer.svg` },
+  { id: "ldr", name: "LDR", category: "Sensor", pins: ["A","B"], properties: { resistance: "10k" }, svg: `${svgPath}ldr.svg` },
+  { id: "tilt_sensor", name: "Tilt Sensor", category: "Sensor", pins: ["1","2"], properties: {}, svg: `${svgPath}tilt_sensor.svg` },
+  { id: "ambient_light_sensor", name: "Ambient Light Sensor", category: "Sensor", pins: ["VCC","GND","OUT"], properties: {}, svg: `${svgPath}ambient_light_sensor.svg` },
+  { id: "flex_sensor", name: "Flex Sensor", category: "Sensor", pins: ["A","B"], properties: { resistance: "10k" }, svg: `${svgPath}flex_sensor.svg` },
+  { id: "force_sensor", name: "Force Sensor", category: "Sensor", pins: ["A","B"], properties: {}, svg: `${svgPath}force_sensor.svg` },
+  { id: "ir_sensor", name: "IR Sensor", category: "Sensor", pins: ["VCC","GND","OUT"], properties: {}, svg: `${svgPath}ir_sensor.svg` },
+  { id: "ultrasonic", name: "Ultrasonic Sensor", category: "Sensor", pins: ["VCC","GND","Trig","Echo"], properties: {}, svg: `${svgPath}ultrasonic.svg` },
+  { id: "temperature_sensor_tmp36", name: "TMP36", category: "Sensor", pins: ["VCC","GND","OUT"], properties: {}, svg: `${svgPath}tmp36.svg` },
+  { id: "gas_sensor", name: "Gas Sensor", category: "Sensor", pins: ["VCC","GND","OUT"], properties: {}, svg: `${svgPath}gas_sensor.svg` },
+  { id: "keypad", name: "Keypad", category: "Input", pins: ["R1","R2","R3","R4","C1","C2","C3"], properties: { type: "4x3" }, svg: `${svgPath}keypad.svg` },
+  { id: "dip_switch", name: "DIP Switch", category: "Input", pins: ["1","2","3","4","5","6","7","8"], properties: {}, svg: `${svgPath}dip_switch.svg` },
+
+  { id: "led", name: "LED", category: "Output", pins: ["Anode","Cathode"], properties: { color: "red" }, svg: `${svgPath}led.svg` },
+  { id: "led_rgb", name: "RGB LED", category: "Output", pins: ["R","G","B","Cathode"], properties: { color: "red" }, svg: `${svgPath}led_rgb.svg` },
+  { id: "light_bulb", name: "Light Bulb", category: "Output", pins: ["+","-"], properties: { voltage: "5V" }, svg: `${svgPath}light_bulb.svg` },
+  { id: "neopixel", name: "NeoPixel", category: "Output", pins: ["Data","VCC","GND"], properties: { type: "WS2812" }, svg: `${svgPath}neopixel.svg` },
+  { id: "neopixel_ring", name: "NeoPixel Ring", category: "Output", pins: ["Data","VCC","GND"], properties: { leds: 12 }, svg: `${svgPath}neopixel_ring.svg` },
+  { id: "vibration_motor", name: "Vibration Motor", category: "Output", pins: ["+","-"], properties: {}, svg: `${svgPath}vibration_motor.svg` },
+  { id: "dc_motor", name: "DC Motor", category: "Output", pins: ["+","-"], properties: { voltage: "5V" }, svg: `${svgPath}dc_motor.svg` },
+  { id: "servo_motor", name: "Servo Motor", category: "Output", pins: ["Signal","VCC","GND"], properties: { angle: 0 }, svg: `${svgPath}servo_motor.svg` },
+  { id: "stepper_motor", name: "Stepper Motor", category: "Output", pins: ["A1","A2","B1","B2"], properties: { steps: 200 }, svg: `${svgPath}stepper_motor.svg` },
+  { id: "buzzer", name: "Buzzer", category: "Output", pins: ["+","-"], properties: {}, svg: `${svgPath}buzzer.svg` },
+  { id: "seven_segment_display", name: "7-Segment Display", category: "Output", pins: ["A","B","C","D","E","F","G","DP","COM"], properties: { type: "Common Cathode" }, svg: `${svgPath}seven_segment_display.svg` },
+  { id: "lcd_16x2", name: "LCD 16x2", category: "Output", pins: ["VSS","VDD","V0","RS","RW","E","D4","D5","D6","D7"], properties: { contrast: 50 }, svg: `${svgPath}lcd_16x2.svg` },
+
+  { id: "9v_battery", name: "9V Battery", category: "Power Source", pins: ["+","-"], properties: { voltage: 9 }, svg: `${svgPath}9v_battery.svg` },
+  { id: "1_5v_battery", name: "1.5V Battery", category: "Power Source", pins: ["+","-"], properties: { voltage: 1.5 }, svg: `${svgPath}1_5v_battery.svg` },
+  { id: "coin_cell_3v", name: "Coin Cell 3V", category: "Power Source", pins: ["+","-"], properties: { voltage: 3 }, svg: `${svgPath}coin_cell_3v.svg` },
+  { id: "potato_battery", name: "Potato Battery", category: "Power Source", pins: ["+","-"], properties: { voltage: 1.5 }, svg: `${svgPath}potato_battery.svg` },
+
+  { id: "breadboard_large", name: "Large Breadboard", category: "Breadboard", pins: Array.from({length: 64}, (_, i) => `P${i+1}`), properties: { size: "large" }, svg: `${svgPath}breadboard_large.svg` },
+  { id: "breadboard_small", name: "Small Breadboard", category: "Breadboard", pins: Array.from({length: 32}, (_, i) => `P${i+1}`), properties: { size: "small" }, svg: `${svgPath}breadboard_small.svg` },
+
+  { id: "arduino_uno", name: "Arduino Uno", category: "Microcontroller", pins: ["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","A0","A1","A2","A3","A4","A5","GND","5V","3V3","VIN","RESET"], properties: { type: "Arduino Uno" }, svg: `${svgPath}arduino_uno.svg` },
+  { id: "arduino_mega", name: "Arduino Mega", category: "Microcontroller", pins: ["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","D14","D15","D16","D17","D18","D19","D20","D21","D22","D23","D24","D25","D26","D27","D28","D29","D30","D31","D32","D33","D34","D35","D36","D37","D38","D39","D40","D41","D42","D43","D44","D45","D46","D47","D48","D49","D50","D51","D52","D53","A0","A1","A2","A3","A4","A5","A6","A7","A8","A9","A10","A11","A12","A13","A14","A15","GND","5V","3V3","VIN","RESET"], properties: { type: "Arduino Mega" }, svg: `${svgPath}arduino_mega.svg` },
+
+  // Add remaining components to reach 79 items
+];
+
+// Write JSON to file
+fs.writeFileSync('tinkercad_full_79_components.json', JSON.stringify(components, null, 2));
+console.log("JSON file created: tinkercad_full_79_components.json");

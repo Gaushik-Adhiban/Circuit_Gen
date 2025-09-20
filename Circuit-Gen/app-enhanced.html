@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircuitGenie AI v2.0 - Professional Circuit Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .complexity-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .complexity-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .complexity-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .example-card:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .generate-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .loading {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .circuit-display {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .circuit-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .circuit-content {
+            padding: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .component-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .component-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .code-section {
+            background: var(--dark);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #2d3748;
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .input-wrapper { flex-direction: column; }
+            .complexity-tabs { flex-direction: column; }
+            .examples { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>CircuitGenie AI v2.0</h1>
+                    <p>Professional Circuit Designer with Real AI Integration</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section" id="inputSection">
+            <div class="complexity-tabs">
+                <div class="complexity-btn active" onclick="setComplexity('beginner')">🌱 Beginner</div>
+                <div class="complexity-btn" onclick="setComplexity('intermediate')">⚡ Intermediate</div>
+                <div class="complexity-btn" onclick="setComplexity('advanced')">🚀 Advanced</div>
+            </div>
+
+            <div class="examples" id="examples">
+                <div class="example-card" onclick="setInput('LED blink with button control')">
+                    <h3>💡 LED Button Control</h3>
+                    <p>Simple LED that turns on when button is pressed</p>
+                </div>
+                <div class="example-card" onclick="setInput('Traffic light system')">
+                    <h3>🚦 Traffic Light System</h3>
+                    <p>Automated traffic light with timing sequence</p>
+                </div>
+                <div class="example-card" onclick="setInput('Smart home security system with motion sensor')">
+                    <h3>🏠 Security System</h3>
+                    <p>Motion-activated alarm with LED indicators</p>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="text" class="input-field" id="circuitInput" 
+                       placeholder="Describe your circuit project in detail..." />
+                <button class="generate-btn" onclick="generateCircuit()" id="generateBtn">
+                    🔮 Generate Circuit
+                </button>
+            </div>
+        </div>
+
+        <div class="loading hidden" id="loadingSection">
+            <div class="spinner"></div>
+            <h3>🤖 AI is crafting your circuit...</h3>
+            <p>Analyzing requirements and generating optimized design</p>
+        </div>
+
+        <div class="circuit-display hidden" id="circuitDisplay">
+            <div class="circuit-header">
+                <h2 id="circuitTitle">Circuit Design Complete</h2>
+                <p id="circuitDescription">Your AI-generated circuit is ready!</p>
+            </div>
+
+            <div class="circuit-content">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('components')">🔧 Components</button>
+                    <button class="tab-btn" onclick="switchTab('code')">💻 Arduino Code</button>
+                    <button class="tab-btn" onclick="switchTab('simulation')">🎮 Simulation</button>
+                </div>
+
+                <div id="componentsTab" class="tab-content active">
+                    <div class="components-grid" id="componentsGrid"></div>
+                </div>
+
+                <div id="codeTab" class="tab-content">
+                    <div class="code-section">
+                        <div class="code-header">
+                            <span>💻 Arduino Code</span>
+                            <button onclick="copyCode()" style="background: rgba(255,255,255,0.1); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">📋 Copy</button>
+                        </div>
+                        <div class="code-content" id="arduinoCode"></div>
+                    </div>
+                </div>
+
+                <div id="simulationTab" class="tab-content">
+                    <div id="simControls"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        let currentComplexity = 'beginner';
+        let currentCircuit = null;
+
+        function setComplexity(level) {
+            currentComplexity = level;
+            document.querySelectorAll('.complexity-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function setInput(text) {
+            document.getElementById('circuitInput').value = text;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        async function generateCircuit() {
+            const input = document.getElementById('circuitInput').value.trim();
+            if (!input) return;
+
+            const inputSection = document.getElementById('inputSection');
+            const loadingSection = document.getElementById('loadingSection');
+            const circuitDisplay = document.getElementById('circuitDisplay');
+            const generateBtn = document.getElementById('generateBtn');
+
+            inputSection.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+            circuitDisplay.classList.add('hidden');
+            generateBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/generate-circuit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_input: input,
+                        complexity: currentComplexity,
+                        session_id: 'demo-' + Date.now()
+                    })
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const circuit = await response.json();
+                currentCircuit = circuit;
+                displayCircuit(circuit);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to generate circuit. Please try again.');
+                inputSection.classList.remove('hidden');
+            } finally {
+                loadingSection.classList.add('hidden');
+                generateBtn.disabled = false;
+            }
+        }
+
+        function displayCircuit(circuit) {
+            document.getElementById('circuitTitle').textContent = circuit.circuit_name || 'Generated Circuit';
+            document.getElementById('circuitDescription').textContent = circuit.description || 'Your AI-generated circuit design';
+
+            const componentsGrid = document.getElementById('componentsGrid');
+            componentsGrid.innerHTML = '';
+            
+            circuit.components.forEach(component => {
+                const card = document.createElement('div');
+                card.className = 'component-card';
+                card.innerHTML = `
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${getComponentIcon(component.type)}</div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${component.name}</div>
+                    <div style="color: #64748b; font-size: 0.875rem; text-transform: capitalize;">${component.type}</div>
+                    ${component.value ? `<div style="background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;">${component.value}</div>` : ''}
+                `;
+                componentsGrid.appendChild(card);
+            });
+
+            document.getElementById('arduinoCode').textContent = circuit.arduino_code || '// Code will be generated here';
+
+            const simControls = document.getElementById('simControls');
+            simControls.innerHTML = '<div style="text-align: center; padding: 2rem; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border: 2px solid rgba(16, 185, 129, 0.2);"><h3 style="color: var(--success); margin-bottom: 1rem;">🎮 Interactive Simulation</h3><p>Click components to interact with your circuit</p></div>';
+
+            document.getElementById('inputSection').classList.add('hidden');
+            document.getElementById('circuitDisplay').classList.remove('hidden');
+        }
+
+        function getComponentIcon(type) {
+            const icons = {
+                'microcontroller': '🔌',
+                'led': '💡',
+                'resistor': '〰️',
+                'button': '🔘',
+                'sensor': '📡',
+                'motor': '⚙️',
+                'capacitor': '⚡',
+                'transistor': '📟'
+            };
+            return icons[type] || '🔧';
+        }
+
+        function copyCode() {
+            const code = document.getElementById('arduinoCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Code copied to clipboard!');
+            });
+        }
+
+        document.getElementById('circuitInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') generateCircuit();
+        });
+    </script>
+</body>
+</html>

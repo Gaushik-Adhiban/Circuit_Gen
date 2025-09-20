@@ -1,0 +1,1254 @@
+/* TinkerCAD-Inspired CircuitGen AI Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+  color: #1e293b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Header - TinkerCAD Style */
+.header {
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 20px rgba(30, 64, 175, 0.3);
+  border-bottom: 3px solid #1d4ed8;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #fbbf24, #f59e0b);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.header-tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tool-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.tool-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Input Section - TinkerCAD Style */
+.input-section {
+  padding: 2rem;
+  background: #f1f5f9;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.input-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 16px;
+  padding: 0.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.2);
+}
+
+.input-icon {
+  padding: 0 1rem;
+  font-size: 1.5rem;
+  color: #3b82f6;
+}
+
+.circuit-input {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1.1rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+}
+
+.circuit-input::placeholder {
+  color: #64748b;
+}
+
+.generate-btn {
+  background: linear-gradient(45deg, #10b981, #059669);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(45deg, #059669, #047857);
+}
+
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Loading Section - Enhanced */
+.loading-section {
+  padding: 3rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ai-thinking.tinkercad-style {
+  text-align: center;
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+  max-width: 500px;
+}
+
+.thinking-robot {
+  font-size: 5rem;
+  animation: bounce 2s ease-in-out infinite;
+  margin-bottom: 2rem;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-8px); }
+}
+
+.thinking-text p {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  color: #475569;
+  font-weight: 500;
+  animation: fadeSlide 3s ease-in-out infinite;
+}
+
+/* Component Palette Styles */
+.component-palette-container {
+  margin-top: 1rem;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.component-palette {
+  padding: 1rem;
+}
+
+.palette-header {
+  margin-bottom: 1rem;
+}
+
+.palette-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.palette-header p {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-tab {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.category-tab:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.category-tab.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #2563eb;
+}
+
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.component-item {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.component-item:hover {
+  background: #f1f5f9;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.component-thumbnail {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: white;
+  border: 1px solid #e2e8f0;
+}
+
+.component-thumbnail img {
+  max-width: 50px;
+  max-height: 50px;
+  object-fit: contain;
+}
+
+.fallback-icon {
+  font-size: 2rem;
+  color: #64748b;
+}
+
+.component-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.2;
+}
+
+/* Enhanced component palette styles for SVG/Image toggle */
+.render-mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.mode-btn {
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.mode-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #2563eb;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.component-item.svg {
+  border: 2px solid #8b5cf6;
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.component-item.image {
+  border: 2px solid #10b981;
+  background: linear-gradient(135deg, #f0fff4 0%, #ecfdf5 100%);
+}
+
+.component-item.has-svg {
+  position: relative;
+}
+
+.component-item.has-svg::before {
+  content: '🎨';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #8b5cf6;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  z-index: 1;
+}
+
+.mode-indicators {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.svg-indicator, .image-indicator {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 8px;
+  padding: 1px 3px;
+  border-radius: 2px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.svg-indicator.active, .image-indicator.active {
+  opacity: 1;
+  background: #3b82f6;
+}
+
+.component-type {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.palette-stats {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.stat-item:last-child {
+  margin-bottom: 0;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 0.75rem;
+  color: #374151;
+  font-weight: 600;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.thinking-text p:nth-child(2) { animation-delay: 0.5s; }
+.thinking-text p:nth-child(3) { animation-delay: 1s; }
+.thinking-text p:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes fadeSlide {
+  0%, 100% { opacity: 0.5; transform: translateX(-10px); }
+  50% { opacity: 1; transform: translateX(0); }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  border-radius: 3px;
+  animation: progress 3s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* Old Workspace - Commented Out */
+/* .workspace {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+} */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar-section h3 {
+  color: #1e293b;
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
+
+.workspace-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.workspace-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.workspace-btn.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.workspace-btn:hover:not(.active) {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.action-btn {
+  padding: 0.5rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Circuit Designer - TinkerCAD Canvas */
+.circuit-designer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  min-height: 600px;
+}
+
+.designer-panel {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.panel-header h3 {
+  font-size: 1.5rem;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.simulation-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sim-status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sim-status.active {
+  background: #dcfce7;
+  color: #16a34a;
+  border: 2px solid #bbf7d0;
+}
+
+.sim-status.inactive {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 2px solid #fecaca;
+}
+
+/* TinkerCAD-style Canvas */
+.tinkercad-canvas {
+  width: 100%;
+  border-radius: 16px;
+  border: 3px solid #cbd5e1;
+  background: #f8fafc;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.05);
+  cursor: crosshair;
+  transition: all 0.3s ease;
+}
+
+.tinkercad-canvas:hover {
+  border-color: #3b82f6;
+  box-shadow: inset 0 4px 20px rgba(59, 130, 246, 0.1);
+}
+
+/* Interactive Controls - TinkerCAD Style */
+.tinkercad-controls {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f1f5f9;
+}
+
+.tinkercad-controls h4 {
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.control-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sim-control-btn {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 120px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.sim-control-btn.button-control:hover {
+  border-color: #3b82f6;
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+.sim-control-btn.pressed {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  transform: scale(0.95);
+}
+
+.control-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.led-icon.on {
+  color: #fbbf24;
+  animation: ledGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes ledGlow {
+  from { filter: brightness(1) drop-shadow(0 0 5px #fbbf24); }
+  to { filter: brightness(1.3) drop-shadow(0 0 15px #fbbf24); }
+}
+
+.control-label {
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+
+.control-status {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Code Panel - TinkerCAD Style */
+.code-panel.tinkercad-code {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+}
+
+.code-tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.code-btn {
+  padding: 0.4rem 0.8rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.code-btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.code-editor {
+  display: flex;
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  border: 2px solid #1e293b;
+}
+
+.line-numbers {
+  background: #1e293b;
+  padding: 1rem 0.5rem;
+  color: #64748b;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  user-select: none;
+  min-width: 50px;
+  text-align: right;
+}
+
+.line-number {
+  padding: 0 0.5rem;
+}
+
+.arduino-code {
+  flex: 1;
+  padding: 1rem;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  background: transparent;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Component List - TinkerCAD Style */
+.tinkercad-components {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f1f5f9;
+}
+
+.tinkercad-components h4 {
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.components-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.component-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.component-card:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateX(5px);
+}
+
+.component-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+  font-weight: bold;
+}
+
+.component-icon.microcontroller { background: #3b82f6; }
+.component-icon.led { background: #f59e0b; }
+.component-icon.resistor { background: #10b981; }
+.component-icon.button { background: #ef4444; }
+.component-icon.sensor { background: #8b5cf6; }
+.component-icon.motor { background: #06b6d4; }
+
+.component-info {
+  flex: 1;
+}
+
+.component-name {
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.2rem;
+}
+
+.component-type {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+/* Welcome Section - TinkerCAD Style */
+.welcome-section.tinkercad-welcome {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.welcome-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-section {
+  margin-bottom: 4rem;
+}
+
+.hero-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-section h2 {
+  font-size: 3rem;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.hero-section p {
+  font-size: 1.3rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.feature-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.showcase-item {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+  border: 2px solid #f1f5f9;
+  transition: all 0.3s ease;
+}
+
+.showcase-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+  border-color: #e2e8f0;
+}
+
+.showcase-preview {
+  height: 120px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+}
+
+.mini-breadboard {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.mini-component {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+}
+
+.mini-component.arduino { background: #3b82f6; }
+.mini-component.led { background: #f59e0b; }
+.mini-component.resistor { background: #10b981; }
+
+.wire-animation {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #3b82f6);
+  border-radius: 2px;
+  animation: wireFlow 2s ease-in-out infinite;
+}
+
+@keyframes wireFlow {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.2); }
+}
+
+.code-preview {
+  font-family: 'Monaco', monospace;
+  font-size: 0.8rem;
+  text-align: left;
+  color: #1e293b;
+}
+
+.code-line {
+  margin: 0.3rem 0;
+  opacity: 0.8;
+}
+
+.showcase-item h3 {
+  font-size: 1.5rem;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.showcase-item p {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.example-prompts h3 {
+  font-size: 2rem;
+  color: #1e293b;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.example-prompt-btn {
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: #475569;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.example-prompt-btn:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+/* New Workspace Layout */
+.workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-workspace {
+  flex: 1;
+  overflow: hidden;
+}
+
+.side-panel {
+  width: 400px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-left: 2px solid #cbd5e0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-tabs {
+  display: flex;
+  background: #edf2f7;
+  border-bottom: 1px solid #cbd5e0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #4a5568;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background: #e2e8f0;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+}
+
+.code-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.side-panel .code-tools {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.side-panel .code-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: white;
+  color: #4a5568;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.side-panel .code-btn:hover {
+  background: #edf2f7;
+  border-color: #a0aec0;
+}
+
+.side-panel .code-editor {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: #1a202c;
+  color: #e2e8f0;
+}
+
+.side-panel .line-numbers {
+  padding: 16px 8px;
+  background: #2d3748;
+  color: #718096;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+  user-select: none;
+  min-width: 40px;
+}
+
+.side-panel .arduino-code {
+  flex: 1;
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  margin: 0;
+  background: transparent;
+  color: #e2e8f0;
+}
+
+.side-panel .component-list {
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+}
+
+.side-panel .component-list h4 {
+  margin: 0 0 12px 0;
+  color: #2d3748;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.side-panel .components-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.side-panel .component-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.side-panel .component-card:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.side-panel .component-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.side-panel .component-info {
+  flex: 1;
+}
+
+.side-panel .component-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 2px;
+}
+
+.side-panel .component-type {
+  font-size: 10px;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.example-prompt-btn:hover {
+  background: #f8fafc;
+  border-color: #3b82f6;
+  color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .circuit-designer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .header-tools {
+    justify-content: center;
+  }
+  
+  .input-wrapper {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .toolbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .workspace-controls {
+    justify-content: center;
+  }
+  
+  .hero-section h2 {
+    font-size: 2rem;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace {
+    padding: 1rem;
+  }
+  
+  .designer-panel,
+  .code-panel {
+    padding: 1rem;
+  }
+  
+  .hero-icon {
+    font-size: 3rem;
+  }
+  
+  .hero-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .prompt-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "circuitgenie-ai",
+  "version": "1.0.0",
+  "description": "Transform Natural Language into Working Circuits with AI",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "setup": "cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "backend": "cd backend && node server-enhanced.js",
+    "frontend": "cd frontend && npm start"
+  },
+  "keywords": [
+    "circuit",
+    "ai",
+    "electronics", 
+    "arduino",
+    "education",
+    "gradio",
+    "huggingface"
+  ],
+  "author": "CircuitGenie Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://huggingface.co/spaces/Dupu/Circuit-Gen"
+  }
+}
